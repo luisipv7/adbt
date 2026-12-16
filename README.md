@@ -4,7 +4,7 @@
 |---|---|
 | `cms/` | Painel administrativo e API (Strapi 5) |
 | `web/` | Site público (Next.js) |
-| `deploy/` | Publicação em servidor próprio (Docker e Caddy) |
+| `deploy/` | Publicação em servidor próprio (Docker e Nginx) |
 
 ## Rodar no seu computador
 
@@ -96,28 +96,42 @@ A conferência pública da credencial (QR code) mostra nome, cargo, registro, va
 
 ## Publicar em um servidor (VPS)
 
-1. No provedor do domínio, aponte `seudominio.com.br` e `cms.seudominio.com.br` para o IP do servidor.
-2. No servidor, instale o Docker, libere as portas 80 e 443 e copie o projeto.
-3. Gere os segredos e suba:
+Cada push na `main` dispara o workflow **Publicar** (`.github/workflows/publicar.yml`): o GitHub compila as imagens e a VPS apenas baixa e reinicia. Os arquivos ficam em `~/adbt/deploy` na VPS.
 
-```bash
-sh deploy/gerar-env.sh seudominio.com.br
-cd deploy
-docker compose -f docker-compose.prod.yml up -d --build
-```
+### Configurar uma vez
 
-4. Acesse `https://cms.seudominio.com.br/admin` **imediatamente** e crie o administrador (o primeiro a acessar fica com a conta).
+1. No provedor do domínio, crie registros A para `seudominio.com.br`, `www` e `cms`, apontando para o IP do servidor.
+2. No servidor, libere as portas 80 e 443 e instale o Docker, o Nginx e o Certbot (`apt install nginx certbot`). O usuário do SSH precisa ser `root` ou poder usar o Docker e o `sudo` sem senha.
+3. Crie uma chave SSH só para a publicação e autorize a parte pública no servidor.
+4. No GitHub, em *Settings → Secrets and variables → Actions*, crie:
 
-O HTTPS é emitido automaticamente. O webhook e as permissões de visitante são configurados sozinhos.
+| Aba | Nome | Valor |
+|---|---|---|
+| Secrets | `VPS_HOST` | IP do servidor |
+| Secrets | `VPS_USER` | usuário do SSH |
+| Secrets | `VPS_PORT` | porta do SSH (opcional, padrão 22) |
+| Secrets | `VPS_SSH_KEY` | chave privada da publicação, inteira |
+| Secrets | `VPS_KNOWN_HOSTS` | linha do servidor no `known_hosts` |
+| Variables | `DOMINIO` | `seudominio.com.br` |
+| Variables | `DEPLOY_ATIVO` | `true` (sem isso, só compila as imagens) |
 
-Para atualizar depois: copie o novo código e repita o comando `up -d --build`.
+5. Rode o workflow em *Actions → Publicar → Run workflow*. Na primeira vez ele gera os segredos do site em `~/adbt/deploy/.env` (guarde uma cópia), configura o Nginx e emite o HTTPS.
+6. Acesse `https://cms.seudominio.com.br/admin` **imediatamente** e crie o administrador (o primeiro a acessar fica com a conta).
+
+O Nginx do servidor atende vários projetos: este usa só os arquivos `adbt` e `adbt-http` e as portas locais 3100 e 3137. Nenhum outro programa pode ocupar as portas 80 e 443.
+
+O webhook e as permissões de visitante são configurados sozinhos.
+
+### Voltar para uma versão anterior
+
+Em *Actions → Publicar*, abra a execução antiga e use **Re-run all jobs**. O código volta, mas mudanças já feitas no banco não são desfeitas.
 
 Os tipos de conteúdo só podem ser alterados no computador de desenvolvimento (em produção o construtor fica desativado).
 
 ### Backup
 
 ```bash
-sh deploy/backup.sh        # gera arquivos em deploy/backups
+sh ~/adbt/deploy/backup.sh   # gera arquivos em ~/adbt/deploy/backups
 ```
 
-Agende no cron (`0 3 * * * sh /caminho/adbt/deploy/backup.sh`) e copie os arquivos para fora do servidor de tempos em tempos.
+Agende no cron (`0 3 * * * sh ~/adbt/deploy/backup.sh`) e copie os arquivos para fora do servidor de tempos em tempos.

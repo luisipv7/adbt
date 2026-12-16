@@ -24,6 +24,7 @@ services:
 
   cms:
     <<: *reinicio
+    image: ghcr.io/luisipv7/adbt-cms:${VERSAO:-local}
     build: ../cms
     depends_on:
       postgres:
@@ -49,9 +50,18 @@ services:
       REVALIDATE_SECRET: ${REVALIDATE_SECRET:?defina no .env}
     volumes:
       - uploads:/app/public/uploads
+    ports:
+      - "127.0.0.1:${PORTA_CMS:-3137}:1337"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:1337/_health"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 120s
 
   web:
     <<: *reinicio
+    image: ghcr.io/luisipv7/adbt-web:${VERSAO:-local}
     build: ../web
     depends_on:
       - cms
@@ -59,25 +69,15 @@ services:
       STRAPI_URL: http://cms:1337
       SITE_URL: https://${DOMINIO}
       REVALIDATE_SECRET: ${REVALIDATE_SECRET}
-
-  caddy:
-    <<: *reinicio
-    image: caddy:2-alpine
-    depends_on:
-      - web
-      - cms
     ports:
-      - "80:80"
-      - "443:443"
-    environment:
-      DOMINIO: ${DOMINIO}
-    volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy_data:/data
-      - caddy_config:/config
+      - "127.0.0.1:${PORTA_WEB:-3100}:3000"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/robots.txt"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
 
 volumes:
   pgdata:
   uploads:
-  caddy_data:
-  caddy_config:

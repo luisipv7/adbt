@@ -16,5 +16,8 @@ JWT_SECRET=$(s)
 TRANSFER_TOKEN_SALT=$(s)
 ENCRYPTION_KEY=$(s)
 REVALIDATE_SECRET=$(s)
+# Portas locais do site e do CMS, usadas pelo Nginx do servidor.
+PORTA_WEB=3100
+PORTA_CMS=3137
 FIM
 echo "deploy/.env criado. Guarde uma cópia em local seguro."
