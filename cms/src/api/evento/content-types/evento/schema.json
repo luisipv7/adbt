@@ -1,0 +1,62 @@
+{
+  "kind": "collectionType",
+  "collectionName": "eventos",
+  "info": {
+    "singularName": "evento",
+    "pluralName": "eventos",
+    "displayName": "Evento"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "titulo": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "titulo",
+      "required": true
+    },
+    "dataInicio": {
+      "type": "datetime",
+      "required": true
+    },
+    "dataFim": {
+      "type": "datetime"
+    },
+    "local": {
+      "type": "string"
+    },
+    "imagem": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "descricao": {
+      "type": "blocks"
+    },
+    "linkInscricao": {
+      "type": "string"
+    },
+    "ministerio": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::ministerio.ministerio",
+      "inversedBy": "eventos"
+    },
+    "galerias": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::galeria.galeria",
+      "mappedBy": "evento"
+    },
+    "inscricaoMinistros": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

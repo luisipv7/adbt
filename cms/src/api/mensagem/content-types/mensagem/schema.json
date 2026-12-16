@@ -1,0 +1,42 @@
+{
+  "kind": "collectionType",
+  "collectionName": "mensagens",
+  "info": {
+    "singularName": "mensagem",
+    "pluralName": "mensagens",
+    "displayName": "Mensagem recebida"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "nome": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120
+    },
+    "contato": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "tipo": {
+      "type": "enumeration",
+      "enum": [
+        "contato",
+        "pedido-oracao"
+      ],
+      "required": true,
+      "default": "contato"
+    },
+    "texto": {
+      "type": "text",
+      "required": true,
+      "maxLength": 4000
+    },
+    "lida": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

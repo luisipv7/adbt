@@ -1,0 +1,9 @@
+node_modules
+dist
+.cache
+.tmp
+.strapi
+build
+.env
+.env.*
+public/uploads/*

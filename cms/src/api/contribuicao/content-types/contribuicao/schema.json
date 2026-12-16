@@ -1,0 +1,44 @@
+{
+  "kind": "collectionType",
+  "collectionName": "contribuicoes",
+  "info": {
+    "singularName": "contribuicao",
+    "pluralName": "contribuicoes",
+    "displayName": "Contribuição de ministro"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "ministro": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::ministro.ministro"
+    },
+    "referencia": {
+      "type": "string",
+      "required": true
+    },
+    "valor": {
+      "type": "decimal",
+      "required": true,
+      "min": 0
+    },
+    "vencimento": {
+      "type": "date"
+    },
+    "situacao": {
+      "type": "enumeration",
+      "enum": [
+        "pendente",
+        "pago",
+        "isento"
+      ],
+      "required": true,
+      "default": "pendente"
+    },
+    "dataPagamento": {
+      "type": "date"
+    }
+  }
+}

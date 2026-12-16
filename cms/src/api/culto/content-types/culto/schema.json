@@ -1,0 +1,42 @@
+{
+  "kind": "collectionType",
+  "collectionName": "cultos",
+  "info": {
+    "singularName": "culto",
+    "pluralName": "cultos",
+    "displayName": "Culto semanal"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "nome": {
+      "type": "string",
+      "required": true
+    },
+    "diaSemana": {
+      "type": "enumeration",
+      "enum": [
+        "domingo",
+        "segunda",
+        "terca",
+        "quarta",
+        "quinta",
+        "sexta",
+        "sabado"
+      ],
+      "required": true
+    },
+    "horario": {
+      "type": "time",
+      "required": true
+    },
+    "descricao": {
+      "type": "text"
+    },
+    "ordem": {
+      "type": "integer",
+      "default": 0
+    }
+  }
+}

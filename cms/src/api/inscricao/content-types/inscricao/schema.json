@@ -1,0 +1,24 @@
+{
+  "kind": "collectionType",
+  "collectionName": "inscricoes",
+  "info": {
+    "singularName": "inscricao",
+    "pluralName": "inscricoes",
+    "displayName": "Inscrição de ministro"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "ministro": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::ministro.ministro"
+    },
+    "evento": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::evento.evento"
+    }
+  }
+}

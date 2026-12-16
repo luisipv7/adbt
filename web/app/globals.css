@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+/* Cores tiradas do logo da igreja. */
+:root {
+  --cor-primaria: #153655;
+  --cor-secundaria: #0c5480;
+  --cor-clara: #b8def3;
+  --cor-destaque: #f28c1b;
+  --cor-destaque-forte: #a94b08;
+  --cor-fundo: #f5fafd;
+  --cor-texto: #1c1c1e;
+  --cor-suave: #5b5f6b;
+}
+
+@theme inline {
+  --color-primaria: var(--cor-primaria);
+  --color-secundaria: var(--cor-secundaria);
+  --color-clara: var(--cor-clara);
+  --color-destaque: var(--cor-destaque);
+  --color-destaque-forte: var(--cor-destaque-forte);
+  --color-suave: var(--cor-suave);
+  --font-sans: var(--font-texto);
+  --font-titulo: var(--font-serifa);
+}
+
+@media print {
+  header,
+  footer,
+  .nao-imprimir {
+    display: none !important;
+  }
+  body {
+    print-color-adjust: exact;
+  }
+}
+
+body {
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+}
+
+@utility container-site {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@layer components {
+  .titulo-secao {
+    @apply font-titulo text-2xl font-bold text-primaria after:mt-2 after:block after:h-1 after:w-14 after:bg-destaque;
+  }
+  .cartao {
+    @apply overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm;
+  }
+  .botao {
+    @apply inline-block cursor-pointer rounded-lg bg-secundaria px-5 py-2.5 font-medium text-white hover:bg-primaria disabled:opacity-60;
+  }
+  .botao-destaque {
+    @apply inline-block rounded-lg bg-destaque px-4 py-1.5 font-semibold text-primaria hover:opacity-90;
+  }
+  .campo {
+    @apply mt-1 w-full rounded-lg border border-black/20 bg-white px-3 py-2;
+  }
+
+  /* Texto escrito no editor do painel. */
+  .conteudo {
+    @apply space-y-4 leading-relaxed wrap-break-word;
+  }
+  .conteudo h2 {
+    @apply font-titulo text-2xl font-bold;
+  }
+  .conteudo h3,
+  .conteudo h4 {
+    @apply font-titulo text-xl font-bold;
+  }
+  .conteudo ul {
+    @apply list-disc pl-6;
+  }
+  .conteudo ol {
+    @apply list-decimal pl-6;
+  }
+  .conteudo a {
+    @apply text-primaria underline;
+  }
+  .conteudo blockquote {
+    @apply border-l-4 border-destaque pl-4 text-suave italic;
+  }
+  .conteudo pre {
+    @apply overflow-x-auto rounded-lg bg-black/5 p-4 text-sm;
+  }
+  .conteudo img {
+    @apply h-auto max-w-full rounded-lg;
+  }
+}

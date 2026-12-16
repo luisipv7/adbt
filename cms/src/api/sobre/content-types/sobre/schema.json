@@ -1,0 +1,36 @@
+{
+  "kind": "singleType",
+  "collectionName": "sobres",
+  "info": {
+    "singularName": "sobre",
+    "pluralName": "sobres",
+    "displayName": "Sobre a igreja"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "historia": {
+      "type": "blocks"
+    },
+    "missao": {
+      "type": "text"
+    },
+    "visao": {
+      "type": "text"
+    },
+    "valores": {
+      "type": "text"
+    },
+    "declaracaoDeFe": {
+      "type": "blocks"
+    },
+    "imagem": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    }
+  }
+}

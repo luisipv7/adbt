@@ -1,0 +1,36 @@
+{
+  "kind": "singleType",
+  "collectionName": "ofertas",
+  "info": {
+    "singularName": "oferta",
+    "pluralName": "ofertas",
+    "displayName": "Dízimos e ofertas"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "texto": {
+      "type": "blocks"
+    },
+    "chavePix": {
+      "type": "string"
+    },
+    "tipoChavePix": {
+      "type": "string"
+    },
+    "favorecido": {
+      "type": "string"
+    },
+    "qrCode": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "dadosBancarios": {
+      "type": "text"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "singleType",
+  "collectionName": "paginas_iniciais",
+  "info": {
+    "singularName": "pagina-inicial",
+    "pluralName": "paginas-iniciais",
+    "displayName": "Página inicial"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "tituloBoasVindas": {
+      "type": "string"
+    },
+    "textoBoasVindas": {
+      "type": "text"
+    },
+    "banners": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::banner.banner"
+    },
+    "destaques": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::publicacao.publicacao"
+    }
+  }
+}

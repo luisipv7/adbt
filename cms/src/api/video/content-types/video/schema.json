@@ -1,0 +1,29 @@
+{
+  "kind": "collectionType",
+  "collectionName": "videos",
+  "info": {
+    "singularName": "video",
+    "pluralName": "videos",
+    "displayName": "Vídeo"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "titulo": {
+      "type": "string",
+      "required": true
+    },
+    "urlYoutube": {
+      "type": "string",
+      "required": true
+    },
+    "data": {
+      "type": "date"
+    },
+    "destaque": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

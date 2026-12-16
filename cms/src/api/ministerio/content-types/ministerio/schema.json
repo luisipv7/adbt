@@ -1,0 +1,55 @@
+{
+  "kind": "collectionType",
+  "collectionName": "ministerios",
+  "info": {
+    "singularName": "ministerio",
+    "pluralName": "ministerios",
+    "displayName": "Ministério"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "nome": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "nome",
+      "required": true
+    },
+    "descricao": {
+      "type": "blocks"
+    },
+    "logo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "capa": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "instagram": {
+      "type": "string"
+    },
+    "lideres": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::lider.lider",
+      "mappedBy": "ministerio"
+    },
+    "eventos": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::evento.evento",
+      "mappedBy": "ministerio"
+    }
+  }
+}

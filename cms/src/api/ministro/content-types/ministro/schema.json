@@ -1,0 +1,80 @@
+{
+  "kind": "collectionType",
+  "collectionName": "ministros",
+  "info": {
+    "singularName": "ministro",
+    "pluralName": "ministros",
+    "displayName": "Ministro"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "nomeCompleto": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120
+    },
+    "situacao": {
+      "type": "enumeration",
+      "enum": [
+        "pendente",
+        "aprovado",
+        "suspenso"
+      ],
+      "required": true,
+      "default": "pendente"
+    },
+    "cargo": {
+      "type": "enumeration",
+      "enum": [
+        "cooperador",
+        "diacono",
+        "presbitero",
+        "evangelista",
+        "missionario",
+        "pastor"
+      ],
+      "required": true,
+      "default": "cooperador"
+    },
+    "registro": {
+      "type": "string"
+    },
+    "dataConsagracao": {
+      "type": "date"
+    },
+    "validadeCredencial": {
+      "type": "date"
+    },
+    "telefone": {
+      "type": "string",
+      "maxLength": 30
+    },
+    "dataNascimento": {
+      "type": "date"
+    },
+    "endereco": {
+      "type": "text",
+      "maxLength": 300
+    },
+    "foto": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "usuario": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "codigoVerificacao": {
+      "type": "string"
+    },
+    "observacoes": {
+      "type": "text"
+    }
+  }
+}

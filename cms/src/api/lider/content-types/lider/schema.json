@@ -1,0 +1,48 @@
+{
+  "kind": "collectionType",
+  "collectionName": "lideres",
+  "info": {
+    "singularName": "lider",
+    "pluralName": "lideres",
+    "displayName": "Líder"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "nome": {
+      "type": "string",
+      "required": true
+    },
+    "cargo": {
+      "type": "string",
+      "required": true
+    },
+    "foto": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "bio": {
+      "type": "text"
+    },
+    "ordem": {
+      "type": "integer",
+      "default": 0
+    },
+    "ministerio": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::ministerio.ministerio",
+      "inversedBy": "lideres"
+    },
+    "publicacoes": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::publicacao.publicacao",
+      "mappedBy": "autor"
+    }
+  }
+}

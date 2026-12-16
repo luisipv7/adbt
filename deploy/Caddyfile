@@ -1,0 +1,18 @@
+{$DOMINIO} {
+	encode zstd gzip
+	reverse_proxy web:3000
+}
+
+cms.{$DOMINIO} {
+	encode zstd gzip
+
+	# Mensagens, login e cadastro passam pelo site, na rede interna.
+	# Fechar o acesso público evita spam e ataques direto na API.
+	@somente_site {
+		method POST
+		path /api/mensagens* /api/auth/* /api/area-ministro/*
+	}
+	respond @somente_site 403
+
+	reverse_proxy cms:1337
+}

@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_shared_rede_social",
+  "info": {
+    "displayName": "Rede social"
+  },
+  "options": {},
+  "attributes": {
+    "rede": {
+      "type": "enumeration",
+      "enum": [
+        "instagram",
+        "facebook",
+        "youtube",
+        "whatsapp",
+        "tiktok",
+        "spotify"
+      ],
+      "required": true
+    },
+    "url": {
+      "type": "string",
+      "required": true
+    }
+  }
+}
