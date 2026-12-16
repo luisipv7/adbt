@@ -103,5 +103,5 @@ jobs:
         env:
           DOMINIO: ${{ vars.DOMINIO }}
         run: |
-          curl -fsS -o /dev/null --retry 3 --max-time 30 "https://$DOMINIO/"
-          curl -fsS -o /dev/null --retry 3 --max-time 30 "https://cms.$DOMINIO/_health"
+          curl -fsS -o /dev/null --retry 5 --retry-delay 3 --retry-all-errors --max-time 15 "https://$DOMINIO/"
+          curl -fsS -o /dev/null --retry 5 --retry-delay 3 --retry-all-errors --max-time 15 "https://cms.$DOMINIO/_health"

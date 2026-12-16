@@ -66,8 +66,14 @@ if ! $SUDO test -f "/etc/letsencrypt/live/$dominio/fullchain.pem"; then
   echo "$teste" | $SUDO tee "$webroot/.well-known/acme-challenge/$teste" >/dev/null
   faltando=""
   for nome in "$dominio" "www.$dominio" "cms.$dominio"; do
-    resposta=$(curl -4 -fsS --max-time 15 "http://$nome/.well-known/acme-challenge/$teste" 2>/dev/null || true)
-    [ "$resposta" = "$teste" ] || faltando="$faltando $nome"
+    # Tenta mais de uma vez: logo após o reload, o Nginx ainda pode usar a configuração antiga.
+    chegou=""
+    for tentativa in 1 2 3 4 5; do
+      resposta=$(curl -4 -fsS --max-time 10 "http://$nome/.well-known/acme-challenge/$teste" 2>/dev/null || true)
+      if [ "$resposta" = "$teste" ]; then chegou=sim; break; fi
+      sleep 2
+    done
+    [ -n "$chegou" ] || faltando="$faltando $nome"
   done
   $SUDO rm -f "$webroot/.well-known/acme-challenge/$teste"
   [ -z "$faltando" ] || erro "Ainda não chegam nesta VPS:$faltando. Confira o DNS e a porta 80 e rode o workflow de novo."
